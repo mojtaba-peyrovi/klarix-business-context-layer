@@ -1,0 +1,6 @@
+#!/bin/sh
+# Rejects commit messages carrying Claude / Anthropic attribution.
+if grep -qiE 'Co-Authored-By: *Claude|noreply@anthropic\.com|Generated with Claude Code|Claude-Session:' "$1"; then
+  echo "commit-msg: Claude/Anthropic attribution found in the message. Remove it and retry." >&2
+  exit 1
+fi

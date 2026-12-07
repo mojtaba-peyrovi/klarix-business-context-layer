@@ -1,0 +1,16 @@
+[project]
+name = "klarix-business-context-layer"
+version = "0.1.0"
+description = "A business context layer for agents, built on the Olist public datasets."
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb",
+    "pandas",
+    "pyyaml",
+    "jsonschema",
+    "pytest",
+    "kaggle",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["01-domain-model/tests"]

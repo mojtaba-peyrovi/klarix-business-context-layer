@@ -1,0 +1,13 @@
+# private planning notes, never published
+plan/
+
+# data (licence: CC BY-NC-SA 4.0, not redistributed)
+data/raw/
+*.duckdb
+*.duckdb.wal
+
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+
