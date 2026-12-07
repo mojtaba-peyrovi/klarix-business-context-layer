@@ -174,7 +174,7 @@ Blue boxes are core: the work that sets the business apart. Grey boxes are suppo
 
 ## Reading list
 
-- Vlad Khononov, *Learning Domain-Driven Design*
-- Eric Evans, *Domain-Driven Design Reference*
-- ddd-crew: bounded-context-canvas, context-mapping, eventstorming-glossary-cheat-sheet, ddd-starter-modelling-process
-- mariuszgil/awesome-eventstorming
+- Vlad Khononov, [*Learning Domain-Driven Design*](https://www.oreilly.com/library/view/learning-domain-driven-design/9781098100124/)
+- Eric Evans, [*Domain-Driven Design Reference*](https://www.domainlanguage.com/ddd/reference/)
+- ddd-crew: [bounded-context-canvas](https://github.com/ddd-crew/bounded-context-canvas), [context-mapping](https://github.com/ddd-crew/context-mapping), [eventstorming-glossary-cheat-sheet](https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet), [ddd-starter-modelling-process](https://github.com/ddd-crew/ddd-starter-modelling-process)
+- [mariuszgil/awesome-eventstorming](https://github.com/mariuszgil/awesome-eventstorming)
