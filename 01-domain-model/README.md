@@ -127,6 +127,37 @@ The board is a Big Picture EventStorming of the whole marketplace, from a seller
 
 [build_board.py](eventstorming/build_board.py) generates the SVG and an editable [board.excalidraw](eventstorming/board.excalidraw) from [board.yaml](eventstorming/board.yaml). Edit the YAML and re-run the script rather than editing the outputs.
 
+## Context map
+
+How the six bounded contexts depend on each other. Subdomain types, the evidence behind each relationship and the notes are in [context-map.md](context-map.md).
+
+```mermaid
+flowchart LR
+  ACQ["Seller acquisition"]:::core
+  MGT["Seller management"]:::supporting
+  CAT["Catalog"]:::supporting
+  ORD["Ordering and payments"]:::supporting
+  FUL["Fulfilment"]:::core
+  FBK["Customer feedback"]:::generic
+  PAY(["Payment gateway"]):::external
+  LOG(["Logistics partners"]):::external
+
+  ACQ -->|"customer/supplier<br/>seller_id hand-off"| MGT
+  MGT -->|"upstream/downstream<br/>seller_id"| ORD
+  CAT -->|"upstream/downstream<br/>product_id"| ORD
+  ORD -->|"conformist"| PAY
+  ORD -->|"customer/supplier<br/>order dates"| FUL
+  FUL -->|"anticorruption layer"| LOG
+  ORD -->|"upstream/downstream<br/>order_id"| FBK
+
+  classDef core fill:#A5D8FF,stroke:#1971C2,color:#1E1E1E
+  classDef supporting fill:#F1F3F5,stroke:#868E96,color:#1E1E1E
+  classDef generic fill:#FFF3BF,stroke:#F08C00,color:#1E1E1E
+  classDef external fill:#FFFFFF,stroke:#495057,stroke-dasharray:4 3,color:#1E1E1E
+```
+
+Blue is a core subdomain, grey is supporting, yellow is generic and dashed is an external system. Between two contexts the arrow runs from upstream to downstream. For the two external systems the arrow leaves our context and the partner holds the upstream model.
+
 ## Artifacts
 
 | Artifact | Status |
