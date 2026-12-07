@@ -1,0 +1,308 @@
+# Business map v0 for the Olist marketplace.
+# Validated by business-map.schema.json and checked against the database by tests/test_business_map.py.
+# Sources: the canvases, the glossary and the hotspot register in this folder.
+
+business:
+  name: Olist marketplace
+  description: >-
+    A Brazilian online marketplace. Sellers list products, buyers place orders that can hold items
+    from several sellers, carriers deliver them, and buyers review the order afterwards. Sellers
+    join through a sales funnel of leads and deals.
+  data_period:
+    start: "2016-09-04"
+    end: "2018-11-14"
+    note: >-
+      Orders run from 2016-09-04 to 2018-10-17, leads from 2017-06-14 to 2018-05-31 and won deals
+      from 2017-12-05 to 2018-11-14.
+
+contexts:
+  - id: seller_acquisition
+    name: Seller acquisition
+    subdomain_type: core
+    purpose: Turn leads into sellers. Only won deals leave a row.
+    canvas: canvases/seller-acquisition.md
+  - id: seller_management
+    name: Seller management
+    subdomain_type: supporting
+    purpose: Keep one record per seller, which ordering joins on.
+    canvas: canvases/seller-management.md
+  - id: catalog
+    name: Catalog
+    subdomain_type: supporting
+    purpose: Describe the products on sale and their categories.
+    canvas: canvases/catalog.md
+  - id: ordering
+    name: Ordering and payments
+    subdomain_type: supporting
+    purpose: Record what a buyer bought, from which sellers, and how it was paid.
+    canvas: canvases/ordering-and-payments.md
+  - id: fulfilment
+    name: Fulfilment
+    subdomain_type: core
+    purpose: Get an approved order from the seller to the buyer by the promised date.
+    canvas: canvases/fulfilment.md
+  - id: customer_feedback
+    name: Customer feedback
+    subdomain_type: generic
+    purpose: Ask the buyer how the order went and keep the answer.
+    canvas: canvases/customer-feedback.md
+
+entities:
+  - id: lead
+    context: seller_acquisition
+    description: Someone who asked Olist to contact them about selling.
+    identifiers:
+      - {field: mql_id, scope: lead}
+    sources: [acquisition.marketing_qualified_leads]
+  - id: deal
+    context: seller_acquisition
+    description: A won lead. A lost lead has no deal row.
+    identifiers:
+      - {field: mql_id, scope: lead}
+      - {field: seller_id, scope: seller}
+    sources: [acquisition.closed_deals]
+  - id: seller
+    context: seller_management
+    description: A merchant who lists products and sells them on the marketplace.
+    identifiers:
+      - {field: seller_id, scope: seller}
+    sources: [sellers.sellers]
+  - id: product
+    context: catalog
+    description: A thing offered for sale. Several sellers can sell the same product.
+    identifiers:
+      - {field: product_id, scope: product}
+    sources: [catalog.products]
+  - id: product_category
+    context: catalog
+    description: A product category, named in Portuguese with an English translation.
+    identifiers:
+      - {field: product_category_name, scope: category}
+    sources: [catalog.product_category_name_translation]
+  - id: buyer
+    context: ordering
+    description: The person who places orders. A new customer_id is issued for every order, so a buyer has one per order.
+    identifiers:
+      - {field: customer_unique_id, scope: person}
+      - {field: customer_id, scope: order}
+    sources: [ordering.customers]
+  - id: order
+    context: ordering
+    description: One purchase by one buyer. It can hold items from several sellers.
+    identifiers:
+      - {field: order_id, scope: order}
+    sources: [ordering.orders]
+  - id: order_item
+    context: ordering
+    description: One line of an order, a product from one seller at one price.
+    identifiers:
+      - {field: order_id, scope: order}
+      - {field: order_item_id, scope: item_in_order}
+    sources: [ordering.order_items]
+  - id: payment
+    context: ordering
+    description: One payment row for an order, in one payment type. An order can have several.
+    identifiers:
+      - {field: order_id, scope: order}
+      - {field: payment_sequential, scope: payment_in_order}
+    sources: [ordering.order_payments]
+  - id: delivery
+    context: fulfilment
+    description: >-
+      The handover of an order to a carrier and its arrival at the buyer. It has no table of its
+      own. It is held as timestamps on the order and a shipping limit date on each item.
+    identifiers:
+      - {field: order_id, scope: order}
+    sources: [ordering.orders, ordering.order_items]
+  - id: review
+    context: customer_feedback
+    description: A buyer's answer to the survey for one order. It holds a score from 1 to 5 and an optional comment.
+    identifiers:
+      - {field: review_id, scope: review}
+      - {field: order_id, scope: order}
+    sources: [feedback.order_reviews]
+
+relationships:
+  - from: deal
+    to: lead
+    type: won_from
+    cardinality: one_to_one
+    evidence: "P3: every one of the 842 deals has a lead."
+  - from: deal
+    to: seller
+    type: created_seller
+    cardinality: one_to_one
+    evidence: "P4: 462 of 842 deal seller IDs have no seller record."
+  - from: order
+    to: buyer
+    type: placed_by
+    cardinality: many_to_one
+    evidence: "P11: 99,441 customer_id values for 96,096 buyers."
+  - from: order_item
+    to: order
+    type: part_of
+    cardinality: many_to_one
+    evidence: "No orphans in 112,650 items."
+  - from: order_item
+    to: seller
+    type: sold_by
+    cardinality: many_to_one
+    evidence: "No orphans in 112,650 items (P4)."
+  - from: order_item
+    to: product
+    type: for_product
+    cardinality: many_to_one
+    evidence: "No orphans in 112,650 items."
+  - from: product
+    to: product_category
+    type: in_category
+    cardinality: many_to_one
+    evidence: "P15: 623 of 32,951 products have no English category."
+  - from: payment
+    to: order
+    type: pays_for
+    cardinality: many_to_one
+    evidence: "P12: 2.98% of orders have several payment rows."
+  - from: delivery
+    to: order
+    type: fulfils
+    cardinality: one_to_one
+    evidence: "P6: delivery timestamps sit on the order row."
+  - from: review
+    to: order
+    type: reviews
+    cardinality: many_to_one
+    evidence: "P13: 768 orders have no review and 547 have several."
+
+terms:
+  - term: lead
+    means: Someone who asked Olist to contact them about selling. Also called an MQL.
+    context: seller_acquisition
+    not_to_be_confused_with: deal
+  - term: deal
+    means: A won lead that became a seller.
+    context: seller_acquisition
+    not_to_be_confused_with: lead
+  - term: customer
+    means: In sales, the seller, the company that buys Olist's service.
+    context: seller_acquisition
+    not_to_be_confused_with: buyer
+  - term: customer
+    means: In ordering, the customer_id record, which is created anew for every order. It resolves to a buyer.
+    context: ordering
+    not_to_be_confused_with: seller
+  - term: buyer
+    means: A person who places orders, identified by customer_unique_id.
+    context: ordering
+    not_to_be_confused_with: customer_id
+  - term: seller
+    means: A merchant who lists products and sells them on the marketplace.
+    context: seller_management
+    not_to_be_confused_with: buyer
+  - term: business segment
+    means: The segment a new seller operates in, taken from the deal row.
+    context: seller_acquisition
+    not_to_be_confused_with: product category
+  - term: product category
+    means: The category of a product, stored in Portuguese with an English translation.
+    context: catalog
+    not_to_be_confused_with: business segment
+  - term: order
+    means: One purchase by one buyer.
+    context: ordering
+    not_to_be_confused_with: order item
+  - term: order item
+    means: One line of an order. Its order_item_id is a sequence number, not a product ID.
+    context: ordering
+    not_to_be_confused_with: product
+  - term: payment
+    means: One payment row for an order, in one payment type.
+    context: ordering
+    not_to_be_confused_with: the order total
+  - term: voucher
+    means: A value of payment_type that can cover part of an order next to another type.
+    context: ordering
+    not_to_be_confused_with: a discount on the item price
+  - term: shipping limit date
+    means: The deadline for the seller to hand an item to the carrier. Set per item.
+    context: fulfilment
+    not_to_be_confused_with: estimated delivery date
+  - term: estimated delivery date
+    means: The delivery date promised to the buyer at purchase.
+    context: fulfilment
+    not_to_be_confused_with: shipping limit date
+  - term: late
+    means: Delivered on a later day than the estimated delivery date. Calculated, not stored.
+    context: fulfilment
+    not_to_be_confused_with: the seller missing the shipping limit
+  - term: review
+    means: A buyer's answer to the survey for one order.
+    context: customer_feedback
+    not_to_be_confused_with: a rating of a seller
+
+rules:
+  - id: deal_won_creates_seller
+    statement: When a deal is won, a seller record is created for it.
+    source: policy
+    evidence: "P4: only 380 of 842 deal seller IDs have a seller record, so the policy is not fully visible in the data."
+  - id: ship_by_limit_date
+    statement: Once payment is approved, the seller must hand each item to the carrier by its shipping limit date.
+    source: policy
+    evidence: "P9: 9.2% of items reach the carrier after the limit."
+  - id: survey_after_delivery
+    statement: When an order is delivered, the buyer is sent a satisfaction survey.
+    source: policy
+    evidence: "P13: 768 orders have no review."
+  - id: declared_revenue_self_reported
+    statement: Declared revenue and the other declared fields on a deal are the seller's own claims. Do not sum them as revenue, and read 0 as "not declared".
+    source: hotspot
+    hotspot: hs_declared_revenue
+    evidence: "No check. 797 of 842 deals declare a revenue of 0 (data dictionary)."
+  - id: category_english_with_fallback
+    statement: Report the English category name where it exists, fall back to the Portuguese name otherwise, and keep products that have neither.
+    source: hotspot
+    hotspot: hs_categories_pt
+    evidence: "P15: 623 of 32,951 products (1.89%) have no English category."
+  - id: order_has_many_sellers
+    statement: An order has no single seller. Take seller figures from order items.
+    source: hotspot
+    hotspot: hs_many_sellers
+    evidence: "P10: 1,278 of 98,666 orders with items (1.3%) have several sellers, up to 5."
+  - id: customer_id_is_per_order
+    statement: Count people with customer_unique_id and count orders with order_id. Never count customer_id as people.
+    source: hotspot
+    hotspot: hs_customer_id
+    evidence: "P11: 99,441 customer_id values for 96,096 buyers."
+  - id: review_belongs_to_order
+    statement: A review score describes an order. Do not credit it to one seller when the order has several.
+    source: hotspot
+    hotspot: hs_review_per_order
+    evidence: "P13: 768 orders have no review and 547 have several."
+
+unknowns:
+  - id: lost_lead_reason
+    statement: Why a lead did not become a deal.
+    why: Lost leads have no outcome, date or reason in any table.
+    hotspot: hs_lost_deals
+  - id: onboarding_duration
+    statement: How long a seller takes to go from won deal to active.
+    why: No table holds an onboarding date, and 462 of 842 deal seller IDs have no seller record.
+    hotspot: hs_no_onboarding_ts
+  - id: listing_date
+    statement: When a product was listed, and so how old the catalog is.
+    why: Neither catalog table has a date column.
+    hotspot: hs_no_listing_ts
+  - id: late_delivery_cause
+    statement: Whether the seller or the carrier caused a late delivery.
+    why: The data shows that orders are late more often after a missed shipping limit. It does not name a cause, and no carrier is identified.
+    hotspot: hs_late_who
+  - id: low_score_follow_up
+    statement: Who acts on a low review score, and how.
+    why: Nothing in the data records a reaction to a score.
+    hotspot: hs_low_score
+  - id: seller_status
+    statement: Whether a seller is active, suspended or has left.
+    why: The seller table holds a location and no status or date.
+  - id: invoice_and_cancel_dates
+    statement: When an order was invoiced or canceled.
+    why: The orders table has timestamps for purchase, approval, carrier and delivery, and none for invoicing or cancellation.

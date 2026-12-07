@@ -167,10 +167,10 @@ Blue boxes are core: the work that sets the business apart. Grey boxes are suppo
 | [ERD with join integrity](erd.md) | Done |
 | [EventStorming board](eventstorming/board.svg), source in [board.yaml](eventstorming/board.yaml) | Done |
 | [Context map](context-map.md) | Done |
-| Bounded context canvases | To do |
-| Glossary | To do |
-| Hotspot register | To do |
-| `business-map.yaml` and schema | To do |
+| Bounded context canvases: [Seller acquisition](canvases/seller-acquisition.md), [Seller management](canvases/seller-management.md), [Catalog](canvases/catalog.md), [Ordering and payments](canvases/ordering-and-payments.md), [Fulfilment](canvases/fulfilment.md), [Customer feedback](canvases/customer-feedback.md) | Done |
+| [Glossary](glossary.md) | Done |
+| [Hotspot register](hotspots.md) | Done |
+| [business-map.yaml](business-map.yaml) and [schema](business-map.schema.json), checked by [tests](tests/test_business_map.py) | Done |
 
 ## Reading list
 
