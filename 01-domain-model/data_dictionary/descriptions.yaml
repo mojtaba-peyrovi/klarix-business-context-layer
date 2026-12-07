@@ -1,0 +1,127 @@
+# Hand-written descriptions. Column names are the real CSV headers.
+# "(inferred)" marks meanings the Olist documentation does not state; confirm before relying on them.
+acquisition.marketing_qualified_leads:
+  description: Leads (MQLs) captured from landing pages who requested contact with Olist.
+  grain: one row per lead
+  key: mql_id
+  columns:
+    mql_id: Unique lead identifier.
+    first_contact_date: Date the lead first asked to be contacted.
+    landing_page_id: Landing page where the lead signed up.
+    origin: Marketing channel the lead came from (for example organic search, paid search, social).
+acquisition.closed_deals:
+  description: Leads that were converted into sellers. A lead that was not won has no row anywhere in the data.
+  grain: one row per won deal
+  key: mql_id
+  columns:
+    mql_id: The lead this deal came from. Links to marketing_qualified_leads.mql_id.
+    seller_id: Seller created from the deal. Links to sellers.sellers.seller_id.
+    sdr_id: Sales development representative who handled the lead. No table describes SDRs.
+    sr_id: Sales rep who closed the deal. No table describes sales reps.
+    won_date: Date the deal was won.
+    business_segment: "Segment the seller operates in, as an English label such as health_beauty or pet. Only 11 of its 33 values match a catalog category name, so do not join it to product categories."
+    lead_type: Type of lead, as classified by sales (for example online big, industry). Meaning of each value is not documented (inferred).
+    lead_behaviour_profile: "Behaviour profile assigned to the lead: cat, eagle, shark or wolf, alone or as a pair such as \"eagle, wolf\". Meaning not documented (inferred)."
+    has_company: Whether the seller declared having a company.
+    has_gtin: Whether the seller declared that products have a GTIN (barcode).
+    average_stock: Seller-declared average stock range, as text buckets.
+    business_type: Seller-declared business type (for example reseller, manufacturer).
+    declared_product_catalog_size: Number of products the seller declared they would list. Self-reported.
+    declared_monthly_revenue: "Monthly revenue the seller declared. Self-reported. 797 of 842 deals declare 0, which most likely means \"not declared\" (inferred)."
+sellers.sellers:
+  description: Sellers (merchants) who list products on the marketplace.
+  grain: one row per seller
+  key: seller_id
+  columns:
+    seller_id: Unique seller identifier.
+    seller_zip_code_prefix: First 5 digits of the seller zip code.
+    seller_city: Seller city, as free text.
+    seller_state: Seller state (Brazilian two-letter code).
+catalog.products:
+  description: Products sold on the marketplace.
+  grain: one row per product
+  key: product_id
+  columns:
+    product_id: Unique product identifier.
+    product_category_name: Category in Portuguese. Translate with product_category_name_translation.
+    product_name_lenght: Number of characters in the product name. Column name is misspelled in the source ("lenght").
+    product_description_lenght: Number of characters in the product description. Misspelled in the source.
+    product_photos_qty: Number of published photos.
+    product_weight_g: Product weight in grams.
+    product_length_cm: Product length in centimetres.
+    product_height_cm: Product height in centimetres.
+    product_width_cm: Product width in centimetres.
+catalog.product_category_name_translation:
+  description: Portuguese to English category names.
+  grain: one row per Portuguese category name
+  key: product_category_name
+  columns:
+    product_category_name: Category name in Portuguese.
+    product_category_name_english: Category name in English.
+ordering.orders:
+  description: Customer orders. Also holds the fulfilment timestamps; there is no separate fulfilment table.
+  grain: one row per order
+  key: order_id
+  columns:
+    order_id: Unique order identifier.
+    customer_id: Customer record for this order. A new customer_id is issued for every order; use customers.customer_unique_id to identify a person.
+    order_status: "Order status: created, approved, invoiced, processing, shipped, delivered, canceled or unavailable."
+    order_purchase_timestamp: When the customer placed the order.
+    order_approved_at: When payment was approved.
+    order_delivered_carrier_date: When the order was handed to the logistics partner.
+    order_delivered_customer_date: When the customer received the order.
+    order_estimated_delivery_date: Delivery date promised to the customer at purchase time.
+ordering.order_items:
+  description: Items in each order. One order can hold several items from several sellers.
+  grain: one row per item within an order
+  key: order_id + order_item_id
+  columns:
+    order_id: The order this item belongs to.
+    order_item_id: Sequence number of the item within the order. Not a product identifier.
+    product_id: Product bought.
+    seller_id: Seller who sold this item.
+    shipping_limit_date: Deadline for the seller to hand the item to the carrier.
+    price: Item price (BRL).
+    freight_value: Freight charged for this item (BRL). Orders with several items split the freight across items.
+ordering.order_payments:
+  description: Payments for orders. An order can be paid with several payment rows, for example a voucher plus a card.
+  grain: one row per payment instrument within an order
+  key: order_id + payment_sequential
+  columns:
+    order_id: The order paid.
+    payment_sequential: Sequence number when the customer pays with more than one method.
+    payment_type: "Method used: credit_card, boleto, voucher, debit_card or not_defined."
+    payment_installments: Number of installments chosen by the customer.
+    payment_value: Amount paid with this row (BRL).
+ordering.customers:
+  description: Customer records. One record per order, not per person.
+  grain: one row per customer_id, which means one per order
+  key: customer_id
+  columns:
+    customer_id: Key used by orders. Different for every order, even for the same person.
+    customer_unique_id: Stable identifier of the person (buyer). Use this to count repeat buyers.
+    customer_zip_code_prefix: First 5 digits of the customer zip code.
+    customer_city: Customer city.
+    customer_state: Customer state (Brazilian two-letter code).
+feedback.order_reviews:
+  description: Satisfaction surveys sent after delivery. Reviews are about the order, not the seller.
+  grain: one row per review; an order can have more than one
+  key: review_id + order_id
+  columns:
+    review_id: Review identifier. Not unique on its own in the data.
+    order_id: The order reviewed.
+    review_score: Satisfaction score, 1 to 5.
+    review_comment_title: Optional comment title, in Portuguese.
+    review_comment_message: Optional comment text, in Portuguese.
+    review_creation_date: Date the satisfaction survey was sent.
+    review_answer_timestamp: When the customer answered the survey.
+reference.geolocation:
+  description: Latitude and longitude by zip code prefix. Several rows per prefix.
+  grain: one row per coordinate sample, not per zip prefix
+  key: none
+  columns:
+    geolocation_zip_code_prefix: First 5 digits of the zip code.
+    geolocation_lat: Latitude.
+    geolocation_lng: Longitude.
+    geolocation_city: City name.
+    geolocation_state: State code.
