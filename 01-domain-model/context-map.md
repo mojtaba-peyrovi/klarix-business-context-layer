@@ -27,7 +27,7 @@ flowchart LR
   classDef external fill:#FFFFFF,stroke:#495057,stroke-dasharray:4 3,color:#1E1E1E
 ```
 
-Blue is a core subdomain, grey is supporting, yellow is generic and dashed is an external system. Between two contexts the arrow runs from upstream to downstream. For the two external systems the arrow leaves our context and the partner holds the upstream model.
+Blue boxes are core: the work that sets the business apart. Grey boxes are supporting, and yellow boxes are generic, meaning a solved problem. Dashed boxes are outside systems. An arrow points from the context that provides something to the context that depends on it. The two arrows to outside systems are the exception: they point out to the partner, whose model we have to deal with.
 
 ## Subdomain types
 
