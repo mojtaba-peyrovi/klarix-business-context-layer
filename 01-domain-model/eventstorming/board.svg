@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2546" height="1520" viewBox="0 0 2546 1520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Olist marketplace: Big Picture EventStorming</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E1E1E"/></marker></defs>
+<rect width="2546" height="1520" fill="#FFFFFF"/>
+<text x="24" y="46" font-size="22" font-weight="700" fill="#1E1E1E">Olist marketplace: Big Picture EventStorming</text>
+<text x="24" y="68" font-size="13" fill="#5C636A">Time runs left to right. Each lane is one bounded context.</text>
+<rect x="24" y="86" width="22" height="16" rx="2" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="54" y="99" font-size="12" fill="#1E1E1E"><tspan font-weight="700">Domain event:</tspan> Something that happened in the business, named in the past tense.</text>
+<rect x="804" y="86" width="22" height="16" rx="2" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="834" y="99" font-size="12" fill="#1E1E1E"><tspan font-weight="700">Hotspot:</tspan> A question, conflict, ambiguity or problem parked on the timeline so the team can keep moving.</text>
+<rect x="24" y="112" width="22" height="16" rx="2" fill="#D0BFFF" stroke="#6741D9" stroke-width="1.5"/>
+<text x="54" y="125" font-size="12" fill="#1E1E1E"><tspan font-weight="700">Policy:</tspan> A rule that reacts to an event and triggers what happens next.</text>
+<rect x="804" y="112" width="22" height="16" rx="2" fill="#DEE2E6" stroke="#495057" stroke-width="1.5"/>
+<text x="834" y="125" font-size="12" fill="#1E1E1E"><tspan font-weight="700">External system:</tspan> A system or party outside the model that sends to it or receives from it.</text>
+<line x1="230" y1="174" x2="2522" y2="174" stroke="#5C636A" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="230" y="168" font-size="12" fill="#5C636A">Time</text>
+<rect x="24" y="188" width="2498" height="218" fill="#F8F9FA" stroke="#CED4DA"/>
+<line x1="214" y1="188" x2="214" y2="406" stroke="#CED4DA"/>
+<text x="38" y="302.0" font-size="14" font-weight="600" fill="#1E1E1E">Seller acquisition</text>
+<rect x="24" y="406" width="2498" height="218" fill="#FFFFFF" stroke="#CED4DA"/>
+<line x1="214" y1="406" x2="214" y2="624" stroke="#CED4DA"/>
+<text x="38" y="520.0" font-size="14" font-weight="600" fill="#1E1E1E">Seller management</text>
+<rect x="24" y="624" width="2498" height="218" fill="#F8F9FA" stroke="#CED4DA"/>
+<line x1="214" y1="624" x2="214" y2="842" stroke="#CED4DA"/>
+<text x="38" y="738.0" font-size="14" font-weight="600" fill="#1E1E1E">Catalog</text>
+<rect x="24" y="842" width="2498" height="218" fill="#FFFFFF" stroke="#CED4DA"/>
+<line x1="214" y1="842" x2="214" y2="1060" stroke="#CED4DA"/>
+<text x="38" y="956.0" font-size="14" font-weight="600" fill="#1E1E1E">Ordering and payments</text>
+<rect x="24" y="1060" width="2498" height="218" fill="#F8F9FA" stroke="#CED4DA"/>
+<line x1="214" y1="1060" x2="214" y2="1278" stroke="#CED4DA"/>
+<text x="38" y="1174.0" font-size="14" font-weight="600" fill="#1E1E1E">Fulfilment</text>
+<rect x="24" y="1278" width="2498" height="218" fill="#FFFFFF" stroke="#CED4DA"/>
+<line x1="214" y1="1278" x2="214" y2="1496" stroke="#CED4DA"/>
+<text x="38" y="1392.0" font-size="14" font-weight="600" fill="#1E1E1E">Customer feedback</text>
+<polyline points="358,246.0 384,246.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="512,246.0 538,246.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="666,246.0 692,246.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="820,246.0 833.0,246.0 833.0,464.0 846,464.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="974,464.0 1000,464.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="1128,464.0 1141.0,464.0 1141.0,682.0 1154,682.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="1282,682.0 1295.0,682.0 1295.0,900.0 1308,900.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="1436,900.0 1462,900.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="1590,900.0 1616,900.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="1590,900.0 1603.0,900.0 1603.0,1118.0 1616,1118.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="1744,1118.0 1770,1118.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="1898,1118.0 1924,1118.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="2052,1118.0 2078,1118.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="2052,1118.0 2065.0,1118.0 2065.0,1336.0 2078,1336.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="2206,1336.0 2232,1336.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="2360,1336.0 2386,1336.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#arr)"/>
+<polyline points="294.0,304 294.0,290" fill="none" stroke="#495057" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<polyline points="1218.0,740 1218.0,726" fill="none" stroke="#495057" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<polyline points="1526.0,958 1526.0,944" fill="none" stroke="#495057" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<polyline points="1834.0,1162 1834.0,1176" fill="none" stroke="#495057" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<g id="lead_captured"><rect x="230" y="202" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="294.0" y="241.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Lead captured</text>
+</g>
+<g id="lead_contacted"><rect x="384" y="202" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="448.0" y="233.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Lead contacted</text>
+<text x="448.0" y="249.0" font-size="13" text-anchor="middle" fill="#1E1E1E">by SDR</text>
+</g>
+<g id="lead_handed"><rect x="538" y="202" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="602.0" y="233.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Lead handed to</text>
+<text x="602.0" y="249.0" font-size="13" text-anchor="middle" fill="#1E1E1E">sales rep</text>
+</g>
+<g id="deal_won"><rect x="692" y="202" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="756.0" y="241.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Deal won</text>
+</g>
+<g id="landing_pages"><rect x="230" y="304" width="128" height="88" rx="3" fill="#DEE2E6" stroke="#495057" stroke-width="1.5"/>
+<text x="294.0" y="343.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Landing pages</text>
+</g>
+<g id="hs_lost_deals"><rect x="692" y="304" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="756.0" y="335.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Lost deals</text>
+<text x="756.0" y="351.0" font-size="13" text-anchor="middle" fill="#1E1E1E">invisible</text>
+<text x="814" y="386" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P3</text>
+</g>
+<g id="hs_customer_means_seller"><rect x="538" y="304" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="602.0" y="335.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Customer means</text>
+<text x="602.0" y="351.0" font-size="13" text-anchor="middle" fill="#1E1E1E">seller here</text>
+</g>
+<g id="pol_create_seller"><rect x="846" y="420" width="128" height="88" rx="3" fill="#D0BFFF" stroke="#6741D9" stroke-width="1.5"/>
+<text x="910.0" y="451.0" font-size="13" text-anchor="middle" fill="#1E1E1E">When deal won,</text>
+<text x="910.0" y="467.0" font-size="13" text-anchor="middle" fill="#1E1E1E">create seller</text>
+</g>
+<g id="seller_onboarded"><rect x="1000" y="420" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="1064.0" y="451.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Seller</text>
+<text x="1064.0" y="467.0" font-size="13" text-anchor="middle" fill="#1E1E1E">onboarded</text>
+</g>
+<g id="hs_declared_revenue"><rect x="846" y="522" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="910.0" y="545.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Declared</text>
+<text x="910.0" y="561.0" font-size="13" text-anchor="middle" fill="#1E1E1E">revenue is</text>
+<text x="910.0" y="577.0" font-size="13" text-anchor="middle" fill="#1E1E1E">self-reported</text>
+</g>
+<g id="hs_no_onboarding_ts"><rect x="1000" y="522" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="1064.0" y="553.0" font-size="13" text-anchor="middle" fill="#1E1E1E">No onboarding</text>
+<text x="1064.0" y="569.0" font-size="13" text-anchor="middle" fill="#1E1E1E">timestamp</text>
+<text x="1122" y="604" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P4</text>
+</g>
+<g id="product_listed"><rect x="1154" y="638" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="1218.0" y="677.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Product listed</text>
+</g>
+<g id="partner_marketplaces"><rect x="1154" y="740" width="128" height="88" rx="3" fill="#DEE2E6" stroke="#495057" stroke-width="1.5"/>
+<text x="1218.0" y="771.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Partner</text>
+<text x="1218.0" y="787.0" font-size="13" text-anchor="middle" fill="#1E1E1E">marketplaces</text>
+</g>
+<g id="hs_no_listing_ts"><rect x="1308" y="740" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="1372.0" y="771.0" font-size="13" text-anchor="middle" fill="#1E1E1E">No listing</text>
+<text x="1372.0" y="787.0" font-size="13" text-anchor="middle" fill="#1E1E1E">timestamp</text>
+<text x="1430" y="822" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P1</text>
+</g>
+<g id="hs_categories_pt"><rect x="1000" y="740" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="1064.0" y="771.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Categories in</text>
+<text x="1064.0" y="787.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Portuguese</text>
+<text x="1122" y="822" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P15</text>
+</g>
+<g id="order_placed"><rect x="1308" y="856" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="1372.0" y="895.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Order placed</text>
+</g>
+<g id="payment_approved"><rect x="1462" y="856" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="1526.0" y="887.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Payment</text>
+<text x="1526.0" y="903.0" font-size="13" text-anchor="middle" fill="#1E1E1E">approved</text>
+</g>
+<g id="order_invoiced"><rect x="1616" y="856" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="1680.0" y="895.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Order invoiced</text>
+</g>
+<g id="order_canceled"><rect x="1770" y="856" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="1834.0" y="895.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Order canceled</text>
+</g>
+<g id="hs_many_sellers"><rect x="1308" y="958" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="1372.0" y="989.0" font-size="13" text-anchor="middle" fill="#1E1E1E">One order, many</text>
+<text x="1372.0" y="1005.0" font-size="13" text-anchor="middle" fill="#1E1E1E">sellers</text>
+<text x="1430" y="1040" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P10</text>
+</g>
+<g id="hs_customer_id"><rect x="1154" y="958" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="1218.0" y="989.0" font-size="13" text-anchor="middle" fill="#1E1E1E">customer_id is</text>
+<text x="1218.0" y="1005.0" font-size="13" text-anchor="middle" fill="#1E1E1E">per order</text>
+<text x="1276" y="1040" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P11</text>
+</g>
+<g id="payment_gateway"><rect x="1462" y="958" width="128" height="88" rx="3" fill="#DEE2E6" stroke="#495057" stroke-width="1.5"/>
+<text x="1526.0" y="997.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Payment gateway</text>
+</g>
+<g id="pol_ship_by_limit"><rect x="1616" y="1074" width="128" height="88" rx="3" fill="#D0BFFF" stroke="#6741D9" stroke-width="1.5"/>
+<text x="1680.0" y="1097.0" font-size="13" text-anchor="middle" fill="#1E1E1E">When approved,</text>
+<text x="1680.0" y="1113.0" font-size="13" text-anchor="middle" fill="#1E1E1E">seller ships by</text>
+<text x="1680.0" y="1129.0" font-size="13" text-anchor="middle" fill="#1E1E1E">limit date</text>
+</g>
+<g id="order_handed"><rect x="1770" y="1074" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="1834.0" y="1105.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Order handed to</text>
+<text x="1834.0" y="1121.0" font-size="13" text-anchor="middle" fill="#1E1E1E">carrier</text>
+</g>
+<g id="order_delivered"><rect x="1924" y="1074" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="1988.0" y="1113.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Order delivered</text>
+</g>
+<g id="delivery_late"><rect x="2078" y="1074" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="2142.0" y="1105.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Delivery was</text>
+<text x="2142.0" y="1121.0" font-size="13" text-anchor="middle" fill="#1E1E1E">late</text>
+</g>
+<g id="logistics_partners"><rect x="1770" y="1176" width="128" height="88" rx="3" fill="#DEE2E6" stroke="#495057" stroke-width="1.5"/>
+<text x="1834.0" y="1207.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Logistics</text>
+<text x="1834.0" y="1223.0" font-size="13" text-anchor="middle" fill="#1E1E1E">partners</text>
+</g>
+<g id="hs_late_who"><rect x="2078" y="1176" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="2142.0" y="1207.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Late: seller or</text>
+<text x="2142.0" y="1223.0" font-size="13" text-anchor="middle" fill="#1E1E1E">carrier?</text>
+<text x="2200" y="1258" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P9</text>
+</g>
+<g id="pol_send_survey"><rect x="2078" y="1292" width="128" height="88" rx="3" fill="#D0BFFF" stroke="#6741D9" stroke-width="1.5"/>
+<text x="2142.0" y="1323.0" font-size="13" text-anchor="middle" fill="#1E1E1E">When delivered,</text>
+<text x="2142.0" y="1339.0" font-size="13" text-anchor="middle" fill="#1E1E1E">send survey</text>
+</g>
+<g id="review_requested"><rect x="2232" y="1292" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="2296.0" y="1323.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Review</text>
+<text x="2296.0" y="1339.0" font-size="13" text-anchor="middle" fill="#1E1E1E">requested</text>
+</g>
+<g id="review_submitted"><rect x="2386" y="1292" width="128" height="88" rx="3" fill="#FFC078" stroke="#E8590C" stroke-width="1.5"/>
+<text x="2450.0" y="1323.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Review</text>
+<text x="2450.0" y="1339.0" font-size="13" text-anchor="middle" fill="#1E1E1E">submitted</text>
+</g>
+<g id="hs_review_per_order"><rect x="2232" y="1394" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="2296.0" y="1417.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Review is per</text>
+<text x="2296.0" y="1433.0" font-size="13" text-anchor="middle" fill="#1E1E1E">order, not</text>
+<text x="2296.0" y="1449.0" font-size="13" text-anchor="middle" fill="#1E1E1E">seller</text>
+<text x="2354" y="1476" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P13</text>
+</g>
+<g id="hs_low_score"><rect x="2386" y="1394" width="128" height="88" rx="3" fill="#FFA8C5" stroke="#C2255C" stroke-width="1.5"/>
+<text x="2450.0" y="1425.0" font-size="13" text-anchor="middle" fill="#1E1E1E">Low score: who</text>
+<text x="2450.0" y="1441.0" font-size="13" text-anchor="middle" fill="#1E1E1E">acts?</text>
+<text x="2508" y="1476" font-size="11" font-weight="700" text-anchor="end" fill="#C2255C">P14</text>
+</g>
+</svg>

@@ -1,0 +1,97 @@
+# Source of the Big Picture EventStorming board.
+# build_board.py turns this file into board.excalidraw and board.svg.
+#
+# Item types: event (orange), hotspot (red), policy (lilac), external (grey).
+# Events and policies sit on the timeline and take an explicit `col`.
+# Externals and hotspots use `near: <item id>`: they take that item's column and
+# go in row 1 and below, externals first; an optional `col` moves a hotspot to a neighbouring
+# column so lanes stay two rows high. `evidence` is a profiling check ID from
+# 01-domain-model/profiling/report.md.
+# `direction` on an external says whether it feeds the event (in) or receives from it (out).
+
+title: "Olist marketplace: Big Picture EventStorming"
+subtitle: "Time runs left to right. Each lane is one bounded context."
+
+# One definition per note colour, drawn as the legend on the board.
+legend:
+  event: "Something that happened in the business, named in the past tense."
+  hotspot: "A question, conflict, ambiguity or problem parked on the timeline so the team can keep moving."
+  policy: "A rule that reacts to an event and triggers what happens next."
+  external: "A system or party outside the model that sends to it or receives from it."
+
+lanes:
+  - id: acquisition
+    name: Seller acquisition
+    items:
+      - {id: lead_captured, type: event, text: Lead captured, col: 0}
+      - {id: lead_contacted, type: event, text: Lead contacted by SDR, col: 1}
+      - {id: lead_handed, type: event, text: Lead handed to sales rep, col: 2}
+      - {id: deal_won, type: event, text: Deal won, col: 3}
+      - {id: landing_pages, type: external, text: Landing pages, near: lead_captured, direction: in}
+      - {id: hs_lost_deals, type: hotspot, text: Lost deals invisible, near: deal_won, evidence: P3}
+      - {id: hs_customer_means_seller, type: hotspot, text: Customer means seller here, near: deal_won, col: 2}
+
+  - id: seller_management
+    name: Seller management
+    items:
+      - {id: pol_create_seller, type: policy, text: "When deal won, create seller", col: 4}
+      - {id: seller_onboarded, type: event, text: Seller onboarded, col: 5}
+      - {id: hs_declared_revenue, type: hotspot, text: Declared revenue is self-reported, near: pol_create_seller}
+      - {id: hs_no_onboarding_ts, type: hotspot, text: No onboarding timestamp, near: seller_onboarded, evidence: P4}
+
+  - id: catalog
+    name: Catalog
+    items:
+      - {id: product_listed, type: event, text: Product listed, col: 6}
+      - {id: partner_marketplaces, type: external, text: Partner marketplaces, near: product_listed, direction: in}
+      - {id: hs_no_listing_ts, type: hotspot, text: No listing timestamp, near: product_listed, col: 7, evidence: P1}
+      - {id: hs_categories_pt, type: hotspot, text: Categories in Portuguese, near: product_listed, col: 5, evidence: P15}
+
+  - id: ordering
+    name: Ordering and payments
+    items:
+      - {id: order_placed, type: event, text: Order placed, col: 7}
+      - {id: payment_approved, type: event, text: Payment approved, col: 8}
+      - {id: order_invoiced, type: event, text: Order invoiced, col: 9}
+      - {id: order_canceled, type: event, text: Order canceled, col: 10}
+      - {id: hs_many_sellers, type: hotspot, text: "One order, many sellers", near: order_placed, evidence: P10}
+      - {id: hs_customer_id, type: hotspot, text: customer_id is per order, near: order_placed, col: 6, evidence: P11}
+      - {id: payment_gateway, type: external, text: Payment gateway, near: payment_approved, direction: in}
+
+  - id: fulfilment
+    name: Fulfilment
+    items:
+      - {id: pol_ship_by_limit, type: policy, text: "When approved, seller ships by limit date", col: 9}
+      - {id: order_handed, type: event, text: Order handed to carrier, col: 10}
+      - {id: order_delivered, type: event, text: Order delivered, col: 11}
+      - {id: delivery_late, type: event, text: Delivery was late, col: 12}
+      - {id: logistics_partners, type: external, text: Logistics partners, near: order_handed, direction: out}
+      - {id: hs_late_who, type: hotspot, text: "Late: seller or carrier?", near: delivery_late, evidence: P9}
+
+  - id: feedback
+    name: Customer feedback
+    items:
+      - {id: pol_send_survey, type: policy, text: "When delivered, send survey", col: 12}
+      - {id: review_requested, type: event, text: Review requested, col: 13}
+      - {id: review_submitted, type: event, text: Review submitted, col: 14}
+      - {id: hs_review_per_order, type: hotspot, text: "Review is per order, not seller", near: review_requested, evidence: P13}
+      - {id: hs_low_score, type: hotspot, text: "Low score: who acts?", near: review_submitted, evidence: P14}
+
+# Arrows along the timeline. Each pair is [from, to]. Cross-lane arrows must go one column to the right.
+flows:
+  - [lead_captured, lead_contacted]
+  - [lead_contacted, lead_handed]
+  - [lead_handed, deal_won]
+  - [deal_won, pol_create_seller]
+  - [pol_create_seller, seller_onboarded]
+  - [seller_onboarded, product_listed]
+  - [product_listed, order_placed]
+  - [order_placed, payment_approved]
+  - [payment_approved, order_invoiced]
+  - [payment_approved, pol_ship_by_limit]
+  - [pol_ship_by_limit, order_handed]
+  - [order_handed, order_delivered]
+  - [order_delivered, delivery_late]
+  - [order_delivered, pol_send_survey]
+  - [pol_send_survey, review_requested]
+  - [review_requested, review_submitted]

@@ -117,6 +117,16 @@ erDiagram
 
 <!-- erd:end -->
 
+## Event model
+
+The board is a Big Picture EventStorming of the whole marketplace, from a seller lead to a customer review. A hotspot that a profiling check tests carries that check's ID (P1 to P15), which links it to the evidence in [report.md](profiling/report.md). The image below is scaled to fit the page; click it to open the full-size SVG.
+
+<a href="eventstorming/board.svg">
+  <img src="eventstorming/board.svg" alt="Big Picture EventStorming board of the Olist marketplace, six lanes from seller acquisition to customer feedback" width="100%">
+</a>
+
+[build_board.py](eventstorming/build_board.py) generates the SVG and an editable [board.excalidraw](eventstorming/board.excalidraw) from [board.yaml](eventstorming/board.yaml). Edit the YAML and re-run the script rather than editing the outputs.
+
 ## Artifacts
 
 | Artifact | Status |
@@ -124,7 +134,7 @@ erDiagram
 | [Data dictionary](data-dictionary.md) | Done |
 | [Profiling report](profiling/report.md), checks P1 to P15 | Done |
 | [ERD with join integrity](erd.md) | Done |
-| EventStorming board | To do |
+| [EventStorming board](eventstorming/board.svg), source in [board.yaml](eventstorming/board.yaml) | Done |
 | Context map | To do |
 | Bounded context canvases | To do |
 | Glossary | To do |
