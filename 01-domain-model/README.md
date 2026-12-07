@@ -135,7 +135,7 @@ The board is a Big Picture EventStorming of the whole marketplace, from a seller
 | [Profiling report](profiling/report.md), checks P1 to P15 | Done |
 | [ERD with join integrity](erd.md) | Done |
 | [EventStorming board](eventstorming/board.svg), source in [board.yaml](eventstorming/board.yaml) | Done |
-| Context map | To do |
+| [Context map](context-map.md) | Done |
 | Bounded context canvases | To do |
 | Glossary | To do |
 | Hotspot register | To do |
